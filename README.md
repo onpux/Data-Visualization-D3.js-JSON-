@@ -1,17 +1,28 @@
-# Data Visualization (D3.js + JSON)
+# Data Visualization with D3
 
-This project demonstrates modern data visualization techniques using D3.js and JSON data sources. It is designed for building interactive, animated, and insightful visualizations for educational and professional purposes.
+## Problem
+Demonstrate responsive, keyboard-accessible D3 visualizations without mutable
+CDNs or remote datasets.
 
-## Capabilities
-- Create interactive charts (bar, scatter, maps, trees)
-- Work with JSON data and APIs
-- Animations and transitions with SVG
+## Technical decisions
+- D3 7.9.0 is vendored locally; see `vendor/THIRD_PARTY_NOTICES.md`.
+- Data is synthetic and documented in `DATA_SOURCES.md`.
+- SVG uses `viewBox`, `.text()` and `.attr()`; there is no `.html()` or `.style()`.
+- HTML tables provide an accessible equivalent for keyboard and assistive users.
 
-## Suggested Projects
-- **Global Temperature Line Chart**: Visualize the evolution of global temperature over time with an interactive line chart.
-- **Time Usage Heatmap**: Build a heatmap to display activity or usage by hour and day, similar to GitHub's contribution graph.
-- **World Population or GDP Visualization**: Show the distribution of world population or GDP per capita by country using maps or other visual encodings.
+## Limitations
+- The charts do not claim real trade, wage or measured activity values.
+- Dataset validation checks required columns and numeric types, not a formal schema.
 
----
+## Verification
 
-Perfect for learning, teaching, and demonstrating data visualization concepts with D3.js. You can adapt and expand these projects to fit your own datasets and creative ideas.
+```bash
+python3 -m unittest discover -s tests -v
+node --check data_visualization.js
+```
+
+## CSP
+
+The page uses a meta CSP with `script-src 'self'`, `style-src 'self'` and
+`connect-src 'self'`. GitHub Pages cannot deliver `frame-ancestors` or HSTS
+through repository files; see `SECURITY.md`.

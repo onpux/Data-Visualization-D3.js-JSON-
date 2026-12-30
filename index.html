@@ -1,42 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Data Visualization Projects - D3.js & CSV</title>
   <link rel="stylesheet" href="dataviz_purple.css">
-  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="vendor/d3.min.js"></script>
 </head>
 <body>
   <canvas id="bg-canvas"></canvas>
   <header class="main-header">
     <h1>Data Visualization Projects</h1>
-    <p class="subtitle">D3.js, CSV, SVG, and Interactive Data Graphics</p>
+    <p class="subtitle">Local D3.js, validated synthetic data, and accessible tables</p>
   </header>
   <main class="container">
     <section class="project" id="project1">
-      <h2>Project 1: US Minimum Wage Evolution (Line Chart)</h2>
-      <p>Interactive line chart showing the evolution of the US minimum wage over time using D3.js.</p>
-      <div id="wage-chart-container">
-        <svg id="wage-chart" width="700" height="350"></svg>
-      </div>
+      <h2>Project 1: Synthetic export trend</h2>
+      <p>Illustrative trend from a documented synthetic CSV, not real trade or wage data.</p>
+      <svg id="wage-chart" viewBox="0 0 700 350" role="img" aria-label="Synthetic export trend line chart"></svg>
+      <table id="wage-table">
+        <caption>Synthetic export trend, table equivalent</caption>
+        <thead><tr><th>Country</th><th>Year</th><th>Illustrative index</th></tr></thead>
+        <tbody></tbody>
+      </table>
     </section>
     <section class="project" id="project2">
-      <h2>Project 2: User Activity Heatmap</h2>
-      <p>Daily/hourly user activity heatmap (GitHub style) with D3.js and JSON data.</p>
+      <h2>Project 2: Synthetic user activity heatmap</h2>
+      <p>Deterministic synthetic activity; no random or external data.</p>
       <div id="heatmap-container"></div>
+      <table id="heatmap-table">
+        <caption>Synthetic activity table equivalent</caption>
+        <thead><tr><th>Day</th><th>Hour</th><th>Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
     </section>
     <section class="project" id="project3">
-      <h2>Project 3: Stacked Bar Chart of Food Consumption</h2>
-      <p>Comparison of carbohydrates, fats, and proteins consumption by country (FAO/Google Sheets data).</p>
-      <div id="food-bar-container">
-        <svg id="food-bar-chart" width="700" height="400"></svg>
-      </div>
+      <h2>Project 3: Synthetic category comparison</h2>
+      <p>Illustrative categories with no claim to a public food or trade source.</p>
+      <svg id="food-bar-chart" viewBox="0 0 700 400" role="img" aria-label="Synthetic category bar chart"></svg>
+      <table id="food-table">
+        <caption>Synthetic category comparison, table equivalent</caption>
+        <thead><tr><th>Category</th><th>Value</th></tr></thead>
+        <tbody></tbody>
+      </table>
     </section>
   </main>
-  <footer>
-    <p>&copy; 2025 Data Visualization Projects. Purple artistic presentation with golden moons.</p>
-  </footer>
-  <script src="dataviz_purple.js"></script>
+  <footer><p>&copy; 2025 Data Visualization Projects</p></footer>
+  <script src="data_visualization.js"></script>
 </body>
 </html>
